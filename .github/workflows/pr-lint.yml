@@ -20,3 +20,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           requireScope: ${{ inputs.require_scope }}
+          # Keep in sync with the conventional-pre-commit args in .pre-commit-config.yaml
+          types: |
+            feat
+            fix
+            chore
+            docs
+            refactor
