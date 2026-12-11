@@ -5,6 +5,8 @@ Reusable GitHub Actions workflows
 
 Validates that the PR title follows Conventional Commits (scope required by default).
 
+Allowed types: `feat`, `fix`, `chore`, `docs`, `refactor`. This list mirrors the types configured for the `conventional-pre-commit` hook in `.pre-commit-config.yaml`; keep both in sync.
+
 ```yaml
 name: pr-lint
 on:
