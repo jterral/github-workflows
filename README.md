@@ -3,7 +3,7 @@ Reusable GitHub Actions workflows
 
 ## release
 
-Crée une release GitHub versionnée (GitVersion, semver) et, en option, déplace le tag majeur (`v1`).
+Creates a versioned GitHub release (GitVersion, semver) and, optionally, moves the major tag (`v1`).
 
 ```yaml
 name: release
@@ -16,7 +16,7 @@ jobs:
       contents: write
     uses: jterral/github-workflows/.github/workflows/release.yml@main
     with:
-      update_major_tag: false # true pour écraser le tag global (ex. v1)
+      update_major_tag: false # true to overwrite the global tag (e.g. v1)
 ```
 
 ## Development

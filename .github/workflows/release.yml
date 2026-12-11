@@ -4,13 +4,13 @@ on:
   workflow_call:
     inputs:
       update_major_tag:
-        description: "Écraser (force-push) le tag global de version majeure (ex. v1) vers ce commit"
+        description: "Overwrite (force-push) the global major version tag (e.g. v1) to point at this commit"
         type: boolean
         required: false
         default: false
     outputs:
       version:
-        description: "Version sémantique publiée"
+        description: "Published semantic version"
         value: ${{ jobs.release.outputs.version }}
 
 permissions:
