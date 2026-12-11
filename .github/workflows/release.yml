@@ -1,0 +1,53 @@
+name: release
+
+on:
+  workflow_call:
+    inputs:
+      update_major_tag:
+        description: "Écraser (force-push) le tag global de version majeure (ex. v1) vers ce commit"
+        type: boolean
+        required: false
+        default: false
+    outputs:
+      version:
+        description: "Version sémantique publiée"
+        value: ${{ jobs.release.outputs.version }}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version_step.outputs.semVer }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: gittools/actions/gitversion/setup@v5.0.0
+        with:
+          versionSpec: "7.0.x"
+
+      - uses: gittools/actions/gitversion/execute@v5.0.0
+        id: version_step
+
+      - run: |
+          echo "## :label: Release Version" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "> **\`${{ steps.version_step.outputs.semVer }}\`**" >> $GITHUB_STEP_SUMMARY
+
+      - name: 🏷️ Tag release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: "v${{ steps.version_step.outputs.semVer }}"
+          generate_release_notes: true
+
+      - name: 🔖 Update major version tag
+        if: ${{ inputs.update_major_tag }}
+        env:
+          MAJOR: v${{ steps.version_step.outputs.major }}
+        run: |
+          git tag -f "$MAJOR"
+          git push origin "$MAJOR" --force
