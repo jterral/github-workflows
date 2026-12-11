@@ -18,9 +18,6 @@ on:
       registry:
         required: true
         type: string
-      deploy_workflow:
-        type: string
-        default: deploy.yml
     secrets:
       REGISTRY_USERNAME:
         required: true
@@ -60,9 +57,6 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
       - name: 📝 Summary
-        env:
-          DEPLOY_WORKFLOW: ${{ inputs.deploy_workflow }}
-          DEPLOY_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/${{ inputs.deploy_workflow }}
         run: |
           {
             echo "### 🐳 Image published"
@@ -78,6 +72,4 @@ jobs:
             echo '```bash'
             echo "docker pull ${REGISTRY}/${IMAGE_NAME}:${TAG}"
             echo '```'
-            echo
-            echo "🚀 [Run the \`${DEPLOY_WORKFLOW}\` workflow](${DEPLOY_URL})"
           } >> "$GITHUB_STEP_SUMMARY"

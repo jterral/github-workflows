@@ -51,7 +51,6 @@ jobs:
       registry: registry.example.com
       # dockerfile: ./Dockerfile      # default
       # context: .                    # default
-      # deploy_workflow: deploy.yml   # default
     secrets:
       REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
       REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
