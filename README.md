@@ -23,7 +23,7 @@ jobs:
 
 ## release
 
-Creates a versioned GitHub release (GitVersion, semver) and, optionally, moves the major tag (`v1`).
+Creates a versioned GitHub release and, with semver, optionally moves the major tag (`v1`). Two versioning schemes are available: `semver` (default, GitVersion) and `calver` ([calendar versioning](https://github.com/jterral/calendar-versioning-action), e.g. `25.32.0`).
 
 ```yaml
 name: release
@@ -36,7 +36,10 @@ jobs:
       contents: write
     uses: jterral/github-workflows/.github/workflows/release.yml@main
     with:
-      update_major_tag: false # true to overwrite the global tag (e.g. v1)
+      versioning: semver # or calver
+      update_major_tag: false # semver only: true to overwrite the global tag (e.g. v1)
+    # secrets:
+    #   release_token: ${{ secrets.GH_RELEASE_TOKEN }} # optional PAT, defaults to GITHUB_TOKEN
 ```
 
 ## publish-image

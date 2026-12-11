@@ -3,14 +3,23 @@ name: release
 on:
   workflow_call:
     inputs:
+      versioning:
+        description: "Versioning scheme: 'semver' (GitVersion) or 'calver' (calendar versioning)"
+        type: string
+        required: false
+        default: semver
       update_major_tag:
-        description: "Overwrite (force-push) the global major version tag (e.g. v1) to point at this commit"
+        description: "semver only: overwrite (force-push) the global major version tag (e.g. v1) to point at this commit"
         type: boolean
         required: false
         default: false
+    secrets:
+      release_token:
+        description: "Optional token used to create the release (falls back to GITHUB_TOKEN). Use a PAT so the release can trigger other workflows."
+        required: false
     outputs:
       version:
-        description: "Published semantic version"
+        description: "Published version (semver, or calver tag)"
         value: ${{ jobs.release.outputs.version }}
 
 permissions:
@@ -20,34 +29,72 @@ jobs:
   release:
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.version_step.outputs.semVer }}
+      version: ${{ steps.meta.outputs.version }}
     steps:
+      - name: ✅ Validate versioning input
+        env:
+          VERSIONING: ${{ inputs.versioning }}
+        run: |
+          if [[ "$VERSIONING" != "semver" && "$VERSIONING" != "calver" ]]; then
+            echo "::error::Invalid 'versioning' input '$VERSIONING' (expected 'semver' or 'calver')"
+            exit 1
+          fi
+
       - uses: actions/checkout@v7
+        if: ${{ inputs.versioning == 'semver' }}
         with:
           fetch-depth: 0
 
       - uses: gittools/actions/gitversion/setup@v5.0.0
+        if: ${{ inputs.versioning == 'semver' }}
         with:
           versionSpec: "7.0.x"
 
       - uses: gittools/actions/gitversion/execute@v5.0.0
-        id: version_step
+        if: ${{ inputs.versioning == 'semver' }}
+        id: semver
 
-      - run: |
+      # The action performs its own checkout (full history)
+      - uses: jterral/calendar-versioning-action@v1
+        if: ${{ inputs.versioning == 'calver' }}
+        id: calver
+
+      - name: 🧮 Resolve version
+        id: meta
+        env:
+          SEMVER: ${{ steps.semver.outputs.semVer }}
+          CALVER_TAG: ${{ steps.calver.outputs.tag }}
+          CALVER_VERSION: ${{ steps.calver.outputs.version }}
+        run: |
+          if [[ "${{ inputs.versioning }}" == "calver" ]]; then
+            echo "version=$CALVER_TAG" >> "$GITHUB_OUTPUT"
+            echo "tag=$CALVER_TAG" >> "$GITHUB_OUTPUT"
+            echo "name=$CALVER_VERSION" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=$SEMVER" >> "$GITHUB_OUTPUT"
+            echo "tag=v$SEMVER" >> "$GITHUB_OUTPUT"
+            echo "name=v$SEMVER" >> "$GITHUB_OUTPUT"
+          fi
+
+      - env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
           echo "## :label: Release Version" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "> **\`${{ steps.version_step.outputs.semVer }}\`**" >> $GITHUB_STEP_SUMMARY
+          echo "> **\`$VERSION\`**" >> $GITHUB_STEP_SUMMARY
 
       - name: 🏷️ Tag release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: "v${{ steps.version_step.outputs.semVer }}"
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.name }}
           generate_release_notes: true
+          token: ${{ secrets.release_token || github.token }}
 
       - name: 🔖 Update major version tag
-        if: ${{ inputs.update_major_tag }}
+        if: ${{ inputs.versioning == 'semver' && inputs.update_major_tag }}
         env:
-          MAJOR: v${{ steps.version_step.outputs.major }}
+          MAJOR: v${{ steps.semver.outputs.major }}
         run: |
           git tag -f "$MAJOR"
           git push origin "$MAJOR" --force
