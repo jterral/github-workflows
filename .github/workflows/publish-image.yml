@@ -10,14 +10,14 @@ on:
         required: true
         type: string
       dockerfile:
-        required: true
         type: string
+        default: ./Dockerfile
       context:
         type: string
         default: "."
       registry:
+        required: true
         type: string
-        default: registry.jootl.xyz
       deploy_workflow:
         type: string
         default: deploy.yml

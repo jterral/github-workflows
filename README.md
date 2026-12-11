@@ -48,9 +48,9 @@ jobs:
     with:
       version: 1.2.3
       image_name: my-org/my-app
-      dockerfile: ./Dockerfile
+      registry: registry.example.com
+      # dockerfile: ./Dockerfile      # default
       # context: .                    # default
-      # registry: registry.jootl.xyz  # default
       # deploy_workflow: deploy.yml   # default
     secrets:
       REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
