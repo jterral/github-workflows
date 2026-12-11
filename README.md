@@ -37,6 +37,26 @@ jobs:
       update_major_tag: false # true to overwrite the global tag (e.g. v1)
 ```
 
+## publish-image
+
+Builds a Docker image and pushes it to a registry, tagged with the given version and `latest`.
+
+```yaml
+jobs:
+  publish:
+    uses: jterral/github-workflows/.github/workflows/publish-image.yml@main
+    with:
+      version: 1.2.3
+      image_name: my-org/my-app
+      dockerfile: ./Dockerfile
+      # context: .                    # default
+      # registry: registry.jootl.xyz  # default
+      # deploy_workflow: deploy.yml   # default
+    secrets:
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+```
+
 ## Development
 
 Tooling is managed with [mise](https://mise.jdx.dev/) (see `mise.toml`).
