@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       require_scope:
-        description: "Exiger un scope dans le titre de la PR"
+        description: "Require a scope in the PR title"
         type: boolean
         default: true
 
