@@ -1,0 +1,22 @@
+name: pr-lint
+
+on:
+  workflow_call:
+    inputs:
+      require_scope:
+        description: "Exiger un scope dans le titre de la PR"
+        type: boolean
+        default: true
+
+permissions:
+  pull-requests: read
+
+jobs:
+  validate-pr-title:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          requireScope: ${{ inputs.require_scope }}

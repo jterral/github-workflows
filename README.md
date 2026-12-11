@@ -1,6 +1,24 @@
 # github-workflows
 Reusable GitHub Actions workflows
 
+## pr-lint
+
+Validates that the PR title follows Conventional Commits (scope required by default).
+
+```yaml
+name: pr-lint
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+permissions:
+  pull-requests: read
+jobs:
+  pr-lint:
+    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@main
+    with:
+      require_scope: true # set to false to make the scope optional
+```
+
 ## release
 
 Creates a versioned GitHub release (GitVersion, semver) and, optionally, moves the major tag (`v1`).
