@@ -1,0 +1,17 @@
+name: ci-pr-lint
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+      - ready_for_review
+
+permissions:
+  pull-requests: read
+
+jobs:
+  pr-lint:
+    uses: ./.github/workflows/pr-lint.yml
