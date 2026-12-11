@@ -67,7 +67,17 @@ jobs:
           {
             echo "### 🐳 Image published"
             echo
-            echo "\`${REGISTRY}/${IMAGE_NAME}:${TAG}\`"
+            echo "| | |"
+            echo "|---|---|"
+            echo "| **Image** | \`${REGISTRY}/${IMAGE_NAME}\` |"
+            echo "| **Version** | \`${TAG}\` (also tagged \`latest\`) |"
+            echo "| **Commit** | \`${GITHUB_SHA::7}\` |"
             echo
+            echo "Pull it:"
+            echo
+            echo '```bash'
+            echo "docker pull ${REGISTRY}/${IMAGE_NAME}:${TAG}"
             echo '```'
+            echo
+            echo "🚀 [Run the \`${DEPLOY_WORKFLOW}\` workflow](${DEPLOY_URL})"
           } >> "$GITHUB_STEP_SUMMARY"
