@@ -1,0 +1,8 @@
+name: github-workflows
+version: 1.0.0
+target:
+  - claude
+dependencies:
+  apm:
+    - multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
+    - jterral/ai-marketplace/plugins/git-workflow
