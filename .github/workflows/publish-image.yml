@@ -1,0 +1,75 @@
+name: publish-image
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      image_name:
+        required: true
+        type: string
+      dockerfile:
+        type: string
+        default: ./Dockerfile
+      context:
+        type: string
+        default: "."
+      registry:
+        required: true
+        type: string
+    secrets:
+      REGISTRY_USERNAME:
+        required: true
+      REGISTRY_PASSWORD:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: ${{ inputs.image_name }}
+      REGISTRY: ${{ inputs.registry }}
+      TAG: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 🔐 Log in to registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: 🐳 Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.dockerfile }}
+          push: true
+          build-args: |
+            BUILD_VERSION=${{ env.TAG }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.TAG }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+
+      - name: 📝 Summary
+        run: |
+          {
+            echo "### 🐳 Image published"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| **Image** | \`${REGISTRY}/${IMAGE_NAME}\` |"
+            echo "| **Version** | \`${TAG}\` (also tagged \`latest\`) |"
+            echo "| **Commit** | \`${GITHUB_SHA::7}\` |"
+            echo
+            echo "Pull it:"
+            echo
+            echo '```bash'
+            echo "docker pull ${REGISTRY}/${IMAGE_NAME}:${TAG}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
