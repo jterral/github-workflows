@@ -1,0 +1,110 @@
+lockfile_version: '1'
+apm_version: 0.35.0
+dependencies:
+- repo_url: jterral/ai-marketplace
+  name: git-workflow
+  host: github.com
+  resolved_commit: deebcc6a6ae5bba98383f8a72630505522c8bc37
+  version: deebcc6
+  virtual_path: plugins/git-workflow
+  is_virtual: true
+  package_type: marketplace_plugin
+  deployed_files:
+  - .claude/skills/git-branch-naming
+  - .claude/skills/git-branch-naming/SKILL.md
+  - .claude/skills/git-conventional-commit
+  - .claude/skills/git-conventional-commit/SKILL.md
+  - .claude/skills/git-pull-request-formatting
+  - .claude/skills/git-pull-request-formatting/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/git-branch-naming/SKILL.md: sha256:483625fa23330e1172a5cd7c9d12e4cc2f92d8b328c72b6454001cbb9a9c90a9
+    .claude/skills/git-conventional-commit/SKILL.md: sha256:3165ceed151ba5886411d8945ce1b966a3069990dbe4d738c321a6ceaf48ec2b
+    .claude/skills/git-pull-request-formatting/SKILL.md: sha256:89471fdee1c3a29bb7ad426fc8bded1cf50cf431d22ff6fe6c50af6de83110b4
+  content_hash: sha256:feaef7c596e5d886991cb4eb90c9df851b4beaf4b20b660bdb0cda35d1b28c1d
+- repo_url: multica-ai/andrej-karpathy-skills
+  name: karpathy-guidelines
+  host: github.com
+  resolved_commit: 2c606141936f1eeef17fa3043a72095b4765b9c2
+  version: unknown
+  virtual_path: skills/karpathy-guidelines
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .claude/skills/karpathy-guidelines
+  - .claude/skills/karpathy-guidelines/SKILL.md
+  deployed_file_hashes:
+    .claude/skills/karpathy-guidelines/SKILL.md: sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7
+  content_hash: sha256:41e8ca055bbde13d240776a14a076a59614057200340c243130a76ba4e64cac8
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/git-branch-naming
+  runtime: null
+  scope: project
+  owners:
+  - jterral/ai-marketplace/plugins/git-workflow
+  active_owner: jterral/ai-marketplace/plugins/git-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/git-branch-naming/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - jterral/ai-marketplace/plugins/git-workflow
+  active_owner: jterral/ai-marketplace/plugins/git-workflow
+  content_hash: sha256:483625fa23330e1172a5cd7c9d12e4cc2f92d8b328c72b6454001cbb9a9c90a9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/git-conventional-commit
+  runtime: null
+  scope: project
+  owners:
+  - jterral/ai-marketplace/plugins/git-workflow
+  active_owner: jterral/ai-marketplace/plugins/git-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/git-conventional-commit/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - jterral/ai-marketplace/plugins/git-workflow
+  active_owner: jterral/ai-marketplace/plugins/git-workflow
+  content_hash: sha256:3165ceed151ba5886411d8945ce1b966a3069990dbe4d738c321a6ceaf48ec2b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/git-pull-request-formatting
+  runtime: null
+  scope: project
+  owners:
+  - jterral/ai-marketplace/plugins/git-workflow
+  active_owner: jterral/ai-marketplace/plugins/git-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/git-pull-request-formatting/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - jterral/ai-marketplace/plugins/git-workflow
+  active_owner: jterral/ai-marketplace/plugins/git-workflow
+  content_hash: sha256:89471fdee1c3a29bb7ad426fc8bded1cf50cf431d22ff6fe6c50af6de83110b4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/karpathy-guidelines
+  runtime: null
+  scope: project
+  owners:
+  - multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
+  active_owner: multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/karpathy-guidelines/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
+  active_owner: multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
+  content_hash: sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7
