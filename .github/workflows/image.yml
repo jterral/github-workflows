@@ -1,4 +1,4 @@
-name: publish-image
+name: image
 
 on:
   workflow_call:
@@ -28,7 +28,7 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  image:
     runs-on: ubuntu-latest
     env:
       IMAGE_NAME: ${{ inputs.image_name }}
