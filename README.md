@@ -42,14 +42,14 @@ jobs:
     #   release_token: ${{ secrets.GH_RELEASE_TOKEN }} # optional PAT, defaults to GITHUB_TOKEN
 ```
 
-## image
+## publish-image
 
 Builds a Docker image and pushes it to a registry, tagged with the given version and `latest`.
 
 ```yaml
 jobs:
   publish-image:
-    uses: jterral/github-workflows/.github/workflows/image.yml@main
+    uses: jterral/github-workflows/.github/workflows/publish-image.yml@main
     with:
       version: 1.2.3
       image_name: my-org/my-app
