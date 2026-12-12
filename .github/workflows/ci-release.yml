@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   release:
-    uses: ./.github/workflows/release.yml
+    uses: ./.github/workflows/tag.yml

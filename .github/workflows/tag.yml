@@ -1,4 +1,4 @@
-name: release
+name: tag
 
 on:
   workflow_call:
@@ -20,13 +20,13 @@ on:
     outputs:
       version:
         description: "Published version (semver, or calver tag)"
-        value: ${{ jobs.release.outputs.version }}
+        value: ${{ jobs.tag.outputs.version }}
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  tag:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.meta.outputs.version }}
