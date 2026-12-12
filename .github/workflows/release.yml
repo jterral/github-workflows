@@ -8,7 +8,7 @@ on:
         type: string
         required: false
         default: semver
-      update_major_tag:
+      move_major_tag:
         description: "semver only: overwrite (force-push) the global major version tag (e.g. v1) to point at this commit"
         type: boolean
         required: false
@@ -92,7 +92,7 @@ jobs:
           token: ${{ secrets.release_token || github.token }}
 
       - name: 🔖 Update major version tag
-        if: ${{ inputs.versioning == 'semver' && inputs.update_major_tag }}
+        if: ${{ inputs.versioning == 'semver' && inputs.move_major_tag }}
         env:
           MAJOR: v${{ steps.semver.outputs.major }}
         run: |
