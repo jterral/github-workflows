@@ -11,3 +11,5 @@ permissions:
 jobs:
   release:
     uses: ./.github/workflows/release.yml
+    with:
+      update_major_tag: true

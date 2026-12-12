@@ -16,14 +16,14 @@ permissions:
   pull-requests: read
 jobs:
   pr-lint:
-    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@main
+    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@v1
     with:
       require_scope: true # set to false to make the scope optional
 ```
 
 ## release
 
-Creates a versioned GitHub release and, with semver, optionally moves the major tag (`v1`). Two versioning schemes are available: `semver` (default, GitVersion) and `calver` ([calendar versioning](https://github.com/jterral/calendar-versioning-action), e.g. `25.32.0`).
+Creates a versioned GitHub release and, with semver, moves the global major tag (`v1`) to the latest release by default. Two versioning schemes are available: `semver` (default, GitVersion) and `calver` ([calendar versioning](https://github.com/jterral/calendar-versioning-action), e.g. `25.32.0`).
 
 ```yaml
 name: release
@@ -34,13 +34,15 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: jterral/github-workflows/.github/workflows/release.yml@main
+    uses: jterral/github-workflows/.github/workflows/release.yml@v1
     with:
       versioning: semver # or calver
-      update_major_tag: false # semver only: true to overwrite the global tag (e.g. v1)
+      update_major_tag: true # semver only: overwrite the global tag (e.g. v1); set to false to disable
     # secrets:
     #   release_token: ${{ secrets.GH_RELEASE_TOKEN }} # optional PAT, defaults to GITHUB_TOKEN
 ```
+
+With `update_major_tag` enabled, consumers can pin `@v1` to receive every non-breaking update. Because the `v1` tag is force-moved, Dependabot will not propose minor or patch bumps for it; it only sees new major versions.
 
 ## publish-image
 
@@ -49,7 +51,7 @@ Builds a Docker image and pushes it to a registry, tagged with the given version
 ```yaml
 jobs:
   publish-image:
-    uses: jterral/github-workflows/.github/workflows/publish-image.yml@main
+    uses: jterral/github-workflows/.github/workflows/publish-image.yml@v1
     with:
       version: 1.2.3
       image_name: my-org/my-app
