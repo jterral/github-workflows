@@ -12,4 +12,4 @@ jobs:
   release:
     uses: ./.github/workflows/release.yml
     with:
-      update_major_tag: true
+      move_major_tag: true

@@ -37,7 +37,7 @@ jobs:
     uses: jterral/github-workflows/.github/workflows/release.yml@main
     with:
       versioning: semver # or calver
-      update_major_tag: false # semver only: true to overwrite the global tag (e.g. v1)
+      move_major_tag: false # semver only: true to overwrite the global tag (e.g. v1)
     # secrets:
     #   release_token: ${{ secrets.GH_RELEASE_TOKEN }} # optional PAT, defaults to GITHUB_TOKEN
 ```
