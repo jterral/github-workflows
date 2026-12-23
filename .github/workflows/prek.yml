@@ -1,15 +1,10 @@
-name: pre-commit
+name: prek
 
 on:
   workflow_call:
     inputs:
-      python_version:
-        description: "Python version used to run pre-commit"
-        type: string
-        required: false
-        default: "3.14"
       extra_args:
-        description: "Arguments passed to 'pre-commit run'"
+        description: "Arguments passed to 'prek run'"
         type: string
         required: false
         default: --all-files
@@ -18,18 +13,14 @@ permissions:
   contents: read
 
 jobs:
-  pre-commit:
+  prek:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
+      - uses: j178/prek-action@v3.1.1
         with:
-          python-version: ${{ inputs.python_version }}
-
-      - uses: pre-commit/action@v3.0.1
-        with:
-          extra_args: ${{ inputs.extra_args }}
+          extra-args: ${{ inputs.extra_args }}
 
       - name: Summary
         if: ${{ always() }}
@@ -38,7 +29,7 @@ jobs:
           ARGS: ${{ inputs.extra_args }}
         run: |
           {
-            echo "## :mag: pre-commit"
+            echo "## :mag: prek"
             echo
             echo '```'
             echo "Result : ${STATUS}"
