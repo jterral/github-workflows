@@ -16,7 +16,7 @@ Reusable GitHub Actions workflows shared across `jterral` repositories. See `REA
 
 - Shared workflows use `workflow_call`, have a plain name and declare minimal `permissions`.
 - Local callers are named `ci.yml` or `ci-<workflow>.yml` and call shared workflows with `./.github/workflows/...`.
-- Set `concurrency` in the caller, not in the shared workflow.
+- Set `concurrency` in the caller, not in the shared workflow. `ci-pr-lint.yml` has none on purpose: a cancelled run blocks the merge.
 - Avoid identical caller and called job names, since GitHub displays them as `<caller> / <called>`.
 - Job summaries, when useful, are an aligned code block (no Markdown table). `pre-commit` has none.
 - `release.yml` must never move the major tag by default (`move_major_tag: false`).
