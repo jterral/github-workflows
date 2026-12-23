@@ -31,7 +31,7 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
     steps:
-      - name: ✅ Validate versioning input
+      - name: Validate versioning input
         env:
           VERSIONING: ${{ inputs.versioning }}
         run: |
@@ -59,7 +59,7 @@ jobs:
         if: ${{ inputs.versioning == 'calver' }}
         id: calver
 
-      - name: 🧮 Resolve version
+      - name: Resolve version
         id: meta
         env:
           SEMVER: ${{ steps.semver.outputs.semVer }}
@@ -76,14 +76,7 @@ jobs:
             echo "name=v$SEMVER" >> "$GITHUB_OUTPUT"
           fi
 
-      - env:
-          VERSION: ${{ steps.meta.outputs.version }}
-        run: |
-          echo "## :label: Release Version" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "> **\`$VERSION\`**" >> $GITHUB_STEP_SUMMARY
-
-      - name: 🏷️ Tag release
+      - name: Tag release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
@@ -91,10 +84,29 @@ jobs:
           generate_release_notes: true
           token: ${{ secrets.release_token || github.token }}
 
-      - name: 🔖 Update major version tag
+      - name: Update major version tag
         if: ${{ inputs.versioning == 'semver' && inputs.move_major_tag }}
         env:
           MAJOR: v${{ steps.semver.outputs.major }}
         run: |
           git tag -f "$MAJOR"
           git push origin "$MAJOR" --force
+
+      - name: Summary
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          MAJOR: ${{ inputs.versioning == 'semver' && inputs.move_major_tag && format('v{0}', steps.semver.outputs.major) || '' }}
+        run: |
+          {
+            echo "## :label: Release published"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| **Version** | \`${VERSION}\` |"
+            echo "| **Tag** | \`${TAG}\` |"
+            echo "| **Commit** | \`${GITHUB_SHA::7}\` |"
+            if [[ -n "$MAJOR" ]]; then
+              echo "| **Major tag** | \`${MAJOR}\` (moved) |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
