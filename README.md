@@ -83,7 +83,7 @@ jobs:
 Tooling is managed with [mise](https://mise.jdx.dev/) (see `mise.toml`).
 
 ```bash
-mise install                    # install gitversion, jq, pre-commit
+mise install                    # install gitversion and prek
 mise task run pre-commit:install # install git hooks (pre-commit + commit-msg)
 mise task run version:semver    # compute the SemVer version with GitVersion
 ```
