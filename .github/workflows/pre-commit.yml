@@ -1,0 +1,24 @@
+name: pre-commit
+
+on:
+  workflow_call:
+    inputs:
+      extra_args:
+        description: "Arguments passed to 'prek run'"
+        type: string
+        required: false
+        default: --all-files
+
+permissions:
+  contents: read
+
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run pre-commit hooks
+        uses: j178/prek-action@v3.1.3
+        with:
+          extra-args: ${{ inputs.extra_args }}

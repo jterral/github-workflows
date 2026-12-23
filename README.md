@@ -21,6 +21,23 @@ jobs:
       require_scope: true # set to false to make the scope optional
 ```
 
+## pre-commit
+
+Runs the repository's hooks (`.pre-commit-config.yaml`) on all files with [prek](https://github.com/j178/prek), a faster drop-in replacement for pre-commit.
+
+```yaml
+name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pre-commit:
+    uses: jterral/github-workflows/.github/workflows/pre-commit.yml@main
+    with:
+      extra_args: --all-files # default, passed to `prek run`
+```
+
 ## release
 
 Creates a versioned GitHub release and, with semver, optionally moves the major tag (`v1`). Two versioning schemes are available: `semver` (default, GitVersion) and `calver` ([calendar versioning](https://github.com/jterral/calendar-versioning-action), e.g. `25.32.0`).
@@ -66,8 +83,8 @@ jobs:
 Tooling is managed with [mise](https://mise.jdx.dev/) (see `mise.toml`).
 
 ```bash
-mise install                    # install gitversion, jq, pre-commit
-mise task run precommit:install # install git hooks (pre-commit + commit-msg)
+mise install                    # install gitversion and prek
+mise task run pre-commit:install # install git hooks (pre-commit + commit-msg)
 mise task run version:semver    # compute the SemVer version with GitVersion
 ```
 
