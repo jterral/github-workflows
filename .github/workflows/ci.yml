@@ -11,5 +11,5 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  prek:
-    uses: ./.github/workflows/prek.yml
+  precommit:
+    uses: ./.github/workflows/precommit.yml

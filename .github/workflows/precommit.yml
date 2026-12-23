@@ -1,4 +1,4 @@
-name: prek
+name: precommit
 
 on:
   workflow_call:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  prek:
+  precommit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

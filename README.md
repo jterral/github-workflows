@@ -21,7 +21,7 @@ jobs:
       require_scope: true # set to false to make the scope optional
 ```
 
-## prek
+## precommit
 
 Runs the repository's hooks (`.pre-commit-config.yaml`) on all files with [prek](https://github.com/j178/prek), a faster drop-in replacement for pre-commit.
 
@@ -32,8 +32,8 @@ on:
 permissions:
   contents: read
 jobs:
-  prek:
-    uses: jterral/github-workflows/.github/workflows/prek.yml@main
+  precommit:
+    uses: jterral/github-workflows/.github/workflows/precommit.yml@main
     with:
       extra_args: --all-files # default, passed to `prek run`
 ```
