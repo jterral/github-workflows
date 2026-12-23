@@ -1,0 +1,47 @@
+name: pre-commit
+
+on:
+  workflow_call:
+    inputs:
+      python_version:
+        description: "Python version used to run pre-commit"
+        type: string
+        required: false
+        default: "3.14"
+      extra_args:
+        description: "Arguments passed to 'pre-commit run'"
+        type: string
+        required: false
+        default: --all-files
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ inputs.python_version }}
+
+      - uses: pre-commit/action@v3.0.1
+        with:
+          extra_args: ${{ inputs.extra_args }}
+
+      - name: Summary
+        if: ${{ always() }}
+        env:
+          STATUS: ${{ job.status }}
+          ARGS: ${{ inputs.extra_args }}
+        run: |
+          {
+            echo "## :mag: pre-commit"
+            echo
+            echo '```'
+            echo "Result : ${STATUS}"
+            echo "Args   : ${ARGS}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

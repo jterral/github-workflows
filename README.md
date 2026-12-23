@@ -21,6 +21,24 @@ jobs:
       require_scope: true # set to false to make the scope optional
 ```
 
+## pre-commit
+
+Runs the repository's [pre-commit](https://pre-commit.com) hooks (`.pre-commit-config.yaml`) on all files.
+
+```yaml
+name: pre-commit
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pre-commit:
+    uses: jterral/github-workflows/.github/workflows/pre-commit.yml@main
+    with:
+      python_version: "3.14" # default
+      extra_args: --all-files # default, passed to `pre-commit run`
+```
+
 ## release
 
 Creates a versioned GitHub release and, with semver, optionally moves the major tag (`v1`). Two versioning schemes are available: `semver` (default, GitVersion) and `calver` ([calendar versioning](https://github.com/jterral/calendar-versioning-action), e.g. `25.32.0`).
