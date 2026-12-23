@@ -101,12 +101,11 @@ jobs:
           {
             echo "## :label: Release published"
             echo
-            echo "| | |"
-            echo "|---|---|"
-            echo "| **Version** | \`${VERSION}\` |"
-            echo "| **Tag** | \`${TAG}\` |"
-            echo "| **Commit** | \`${GITHUB_SHA::7}\` |"
+            echo '```'
+            echo "Version   : ${VERSION}"
+            echo "Tag       : ${TAG}"
             if [[ -n "$MAJOR" ]]; then
-              echo "| **Major tag** | \`${MAJOR}\` (moved) |"
+              echo "Major tag : ${MAJOR}"
             fi
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

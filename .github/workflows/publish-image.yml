@@ -61,9 +61,8 @@ jobs:
           {
             echo "## :whale: Image published"
             echo
-            echo "| | |"
-            echo "|---|---|"
-            echo "| **Image** | \`${REGISTRY}/${IMAGE_NAME}\` |"
-            echo "| **Version** | \`${VERSION}\` (also tagged \`latest\`) |"
-            echo "| **Commit** | \`${GITHUB_SHA::7}\` |"
+            echo '```'
+            echo "Image   : ${REGISTRY}/${IMAGE_NAME}"
+            echo "Version : ${VERSION} (latest)"
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
