@@ -55,7 +55,7 @@ jobs:
         id: semver
 
       # The action performs its own checkout (full history)
-      - uses: jterral/calendar-versioning-action@v1
+      - uses: jterral/calendar-versioning-action@v2
         if: ${{ inputs.versioning == 'calver' }}
         id: calver
 
