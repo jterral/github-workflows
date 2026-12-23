@@ -12,9 +12,6 @@ on:
 permissions:
   pull-requests: read
 
-# No concurrency group: a push and a PR edit can fire together, and the
-# cancelled run would leave a check that blocks the merge.
-
 jobs:
   pr-lint:
     uses: ./.github/workflows/pr-lint.yml
