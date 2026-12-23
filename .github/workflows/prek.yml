@@ -21,18 +21,3 @@ jobs:
       - uses: j178/prek-action@v3.1.1
         with:
           extra-args: ${{ inputs.extra_args }}
-
-      - name: Summary
-        if: ${{ always() }}
-        env:
-          STATUS: ${{ job.status }}
-          ARGS: ${{ inputs.extra_args }}
-        run: |
-          {
-            echo "## :mag: prek"
-            echo
-            echo '```'
-            echo "Result : ${STATUS}"
-            echo "Args   : ${ARGS}"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
