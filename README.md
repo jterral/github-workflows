@@ -1,6 +1,10 @@
 # github-workflows
 Reusable GitHub Actions workflows
 
+Call them with the current major tag (`@v1`), never with a branch. Grant the calling job the permissions shown in each example, and pass secrets one by one.
+
+Shared workflows set no `concurrency`: each caller sets its own, as in the examples below.
+
 ## pr-lint
 
 Validates that the PR title follows Conventional Commits (scope required by default).
@@ -14,9 +18,10 @@ on:
     types: [opened, edited, reopened, synchronize, ready_for_review]
 permissions:
   pull-requests: read
+# No concurrency group here: a cancelled run can block the merge.
 jobs:
   pr-lint:
-    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@main
+    uses: jterral/github-workflows/.github/workflows/pr-lint.yml@v1
     with:
       require_scope: true # set to false to make the scope optional
 ```
@@ -31,9 +36,12 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   pre-commit:
-    uses: jterral/github-workflows/.github/workflows/pre-commit.yml@main
+    uses: jterral/github-workflows/.github/workflows/pre-commit.yml@v1
     with:
       extra_args: --all-files # default, passed to `prek run`
 ```
@@ -47,17 +55,22 @@ name: release
 on:
   push:
     branches: [main]
+concurrency:
+  group: release
+  cancel-in-progress: false # never cancel a release in progress
 jobs:
   release:
     permissions:
       contents: write
-    uses: jterral/github-workflows/.github/workflows/release.yml@main
+    uses: jterral/github-workflows/.github/workflows/release.yml@v1
     with:
       versioning: semver # or calver
       move_major_tag: false # semver only: true to overwrite the global tag (e.g. v1)
     # secrets:
     #   release_token: ${{ secrets.GH_RELEASE_TOKEN }} # optional PAT, defaults to GITHUB_TOKEN
 ```
+
+The published version is available to later jobs as `needs.release.outputs.version`.
 
 ## publish-image
 
@@ -66,7 +79,9 @@ Builds a Docker image and pushes it to a registry, tagged with the given version
 ```yaml
 jobs:
   publish-image:
-    uses: jterral/github-workflows/.github/workflows/publish-image.yml@main
+    permissions:
+      contents: read
+    uses: jterral/github-workflows/.github/workflows/publish-image.yml@v1
     with:
       version: 1.2.3
       image_name: my-org/my-app

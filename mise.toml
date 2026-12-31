@@ -5,6 +5,9 @@ PROJECT_NAME = "github-workflows"
 gitversion = "7.0"
 prek = "0.6"
 
+[settings]
+experimental = true
+
 [task_config]
 includes = [
   "git::https://github.com/jterral/mise-tasks.git//tasks/pre-commit?ref=v5",

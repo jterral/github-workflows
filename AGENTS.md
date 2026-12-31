@@ -20,7 +20,7 @@ Reusable GitHub Actions workflows shared across `jterral` repositories. See `REA
 - Avoid identical caller and called job names, since GitHub displays them as `<caller> / <called>`.
 - Job summaries, when useful, are an aligned code block (no Markdown table). `pre-commit` has none.
 - `release.yml` must never move the major tag by default (`move_major_tag: false`).
-- Document every shared workflow and its inputs in `README.md`.
+- Document every shared workflow and its inputs in `README.md`. Usage examples call the current major tag (`@v1`), never a branch.
 
 ## Tooling
 
