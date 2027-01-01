@@ -3,7 +3,7 @@ Reusable GitHub Actions workflows
 
 Call them with the current major tag (`@v1`), never with a branch. Grant the calling job the permissions shown in each example, and pass secrets one by one.
 
-Shared workflows set no `concurrency`: each caller sets its own, as in the examples below.
+Shared workflows set no `concurrency`: each caller sets its own, as in the examples below. `ci.yml` runs on `pull_request` only, and `pr-lint.yml` sets no `concurrency`.
 
 ## pr-lint
 
@@ -37,7 +37,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   pre-commit:
